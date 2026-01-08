@@ -1,0 +1,504 @@
+{
+  "info": {
+    "name": "Gateway Service",
+    "_postman_id": "gateway-collection",
+    "description": "Collection to test local gateway endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/actuator/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["actuator", "health"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Health check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "health"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\",\n  \"email\": \"test@example.com\",\n  \"role\": \"USER\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        },
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "exec": [
+                "if (pm.response.code === 200) {",
+                "    var jsonData = pm.response.json();",
+                "    pm.environment.set(\"authToken\", jsonData.token);",
+                "    console.log(\"Token stored: \" + jsonData.token);",
+                "}"
+              ],
+              "type": "text/javascript"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Auth - Validate Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{authToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/validate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "validate"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Get User Info",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/user/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "user", "1"]
+        }
+      }
+    },
+    {
+      "name": "Gateway routes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/actuator/gateway/routes",
+          "host": ["{{baseUrl}}"],
+          "path": ["actuator", "gateway", "routes"]
+        }
+      }
+    },
+    {
+      "name": "Test Agriculteurs proxy",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/agriculteurs/test",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "agriculteurs", "test"]
+        }
+      }
+    },
+    {
+      "name": "Agriculteurs - List (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/agriculteurs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "agriculteurs"]
+        }
+      }
+    },
+    {
+      "name": "Agriculteurs - Get by id (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/agriculteurs/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "agriculteurs", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Agriculteurs - Create (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Dupont\",\n  \"ferme\": \"Ferme A\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/agriculteurs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "agriculteurs"]
+        }
+      }
+    },
+    {
+      "name": "Agriculteurs - Update (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Dupont Modifié\",\n  \"ferme\": \"Ferme A\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/agriculteurs/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "agriculteurs", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Agriculteurs - Delete (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/agriculteurs/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "agriculteurs", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Equipements - List (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/equipements",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equipements"]
+        }
+      }
+    },
+    {
+      "name": "Equipements - Get by id (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/equipements/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equipements", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Equipements - Create (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Tracteur\",\n  \"modele\": \"T100\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equipements",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equipements"]
+        }
+      }
+    },
+    {
+      "name": "Equipements - Update (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Tracteur Modifié\",\n  \"modele\": \"T100X\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equipements/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equipements", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Equipements - Delete (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/equipements/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equipements", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Supervision - List (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/supervision",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "supervision"]
+        }
+      }
+    },
+    {
+      "name": "Supervision - Get by id (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/supervision/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "supervision", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Supervision - Create (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"capteur\",\n  \"valeur\": 42\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/supervision",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "supervision"]
+        }
+      }
+    },
+    {
+      "name": "Supervision - Update (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"capteur\",\n  \"valeur\": 43\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/supervision/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "supervision", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Supervision - Delete (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/supervision/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "supervision", ":id"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8888"
+    }
+  ]
+}

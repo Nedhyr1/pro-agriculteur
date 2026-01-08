@@ -1,0 +1,83 @@
+package com.agriculture.equipement.controllers;
+import com.agriculture.equipement.entities.CapteurConnecte;
+import com.agriculture.equipement.entities.PompeConnectee;
+import com.agriculture.equipement.services.EquipementService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/equipements")
+public class EquipementController {
+    
+    private final EquipementService equipementService;
+    
+    public EquipementController(EquipementService equipementService) {
+        this.equipementService = equipementService;
+    }
+    
+    // Endpoints pour vérification d'accès (communication synchrone)
+    @GetMapping("/{equipementId}/verify-access/{agriculteurId}")
+    public ResponseEntity<Boolean> verifyAccess(
+            @PathVariable Long equipementId,
+            @PathVariable Long agriculteurId) {
+        boolean hasAccess = equipementService.verifyAccess(equipementId, agriculteurId);
+        return ResponseEntity.ok(hasAccess);
+    }
+    
+    // Endpoints pour Pompes
+    @PostMapping("/pompes")
+    public ResponseEntity<PompeConnectee> createPompe(@RequestBody PompeConnectee pompe) {
+        PompeConnectee savedPompe = equipementService.createPompe(pompe);
+        return new ResponseEntity<>(savedPompe, HttpStatus.CREATED);
+    }
+    
+    @PutMapping("/pompes/{id}/etat")
+    public ResponseEntity<Void> updatePompeEtat(
+            @PathVariable Long id,
+            @RequestParam String etat) {
+        equipementService.updatePompeEtat(id, etat);
+        return ResponseEntity.ok().build();
+    }
+    
+    @GetMapping("/pompes/{id}")
+    public ResponseEntity<PompeConnectee> getPompe(@PathVariable Long id) {
+        PompeConnectee pompe = equipementService.getPompeById(id);
+        return ResponseEntity.ok(pompe);
+    }
+    
+    @GetMapping("/exploitations/{exploitationId}/pompes")
+    public ResponseEntity<List<PompeConnectee>> getPompesByExploitation(
+            @PathVariable Long exploitationId) {
+        List<PompeConnectee> pompes = equipementService.getPompesByExploitation(exploitationId);
+        return ResponseEntity.ok(pompes);
+    }
+    
+    // Endpoints pour Capteurs
+    @PostMapping("/capteurs")
+    public ResponseEntity<CapteurConnecte> createCapteur(@RequestBody CapteurConnecte capteur) {
+        CapteurConnecte savedCapteur = equipementService.createCapteur(capteur);
+        return new ResponseEntity<>(savedCapteur, HttpStatus.CREATED);
+    }
+    
+    @PutMapping("/capteurs/{id}/communication")
+    public ResponseEntity<Void> updateCapteurCommunication(@PathVariable Long id) {
+        equipementService.updateCapteurCommunication(id);
+        return ResponseEntity.ok().build();
+    }
+    
+    @GetMapping("/capteurs/{id}")
+    public ResponseEntity<CapteurConnecte> getCapteur(@PathVariable Long id) {
+        CapteurConnecte capteur = equipementService.getCapteurById(id);
+        return ResponseEntity.ok(capteur);
+    }
+    
+    @GetMapping("/exploitations/{exploitationId}/capteurs")
+    public ResponseEntity<List<CapteurConnecte>> getCapteursByExploitation(
+            @PathVariable Long exploitationId) {
+        List<CapteurConnecte> capteurs = equipementService.getCapteursByExploitation(exploitationId);
+        return ResponseEntity.ok(capteurs);
+    }
+}

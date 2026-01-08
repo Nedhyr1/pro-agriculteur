@@ -1,0 +1,11 @@
+spring.application.name=config-server
+server.port=8082
+spring.cloud.config.server.git.uri=https://github.com/Nedhyr1/nedhyr-agriculture
+spring.cloud.config.server.git.username=nedhyr
+spring.cloud.config.server.git.password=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
+spring.cloud.config.server.git.default-label=main
+
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=false
+eureka.client.serviceUrl.defaultZone=http://localhost:9091/eureka
+management.endpoints.web.exposure.include=refresh

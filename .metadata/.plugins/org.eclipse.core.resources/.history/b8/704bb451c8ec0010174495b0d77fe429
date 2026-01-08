@@ -1,0 +1,28 @@
+package com.agriculture.agriculteurservice.entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "exploitations")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Exploitation {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(nullable = false)
+    private String nom;
+    
+    private String localisation;
+    private Double superficie;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "agriculteur_id", nullable = false)
+    private Agriculteur agriculteur;
+}

@@ -1,0 +1,11 @@
+spring.application.name=config-server
+server.port=8887
+spring.cloud.config.server.git.uri=https://github.com/Amir1998-Ing/agriculture-config.git
+spring.cloud.config.server.git.username=dev-agriculteur
+spring.cloud.config.server.git.password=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
+spring.cloud.config.server.git.default-label=main
+
+eureka.client.registerwithEureka=true
+eureka.client.fetch-registry=false
+eureka.client.serviceUrl.defaultZone=http://localhost:9095/eureka
+management.endpoints.web.exposure.include=refresh
